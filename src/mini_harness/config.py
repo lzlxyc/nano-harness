@@ -26,6 +26,14 @@ class RetryConfig:
     rate_cap: float = 60.0
 
 @dataclass(frozen=True)
+class ContextConfig:
+    # 上下文管理配置
+    session_path: Path = Path("session.json")
+    compact_limit: int = 8000  # token 数超过此值时触发压缩
+    recent_keep: int = 10      # 压缩时保留最近的 N 条消息
+    agree_words: tuple = ("yes", "y", "是", "好的")
+    
+@dataclass(frozen=True)
 class HConfig:
     provider: str = 'xqd' 
     api_key: str = os.environ.get("API_KEY", "")
@@ -37,6 +45,8 @@ class HConfig:
     
     # 重试设置
     retry: RetryConfig = RetryConfig()
+    # 上下文管理配置
+    context: ContextConfig = ContextConfig()
 
     stream: bool = True
 
@@ -51,3 +61,4 @@ print(f"✅ 配置加载成功")
 print(f"   模型: {CONFIG.main_model.model}")
 print(f"   工作目录: {CONFIG.work_space}")
 print(f"   流式输出: {CONFIG.stream}")
+print(f"   压缩阈值: {CONFIG.context.compact_limit} tokens")
