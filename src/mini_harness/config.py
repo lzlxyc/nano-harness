@@ -17,6 +17,13 @@ class MainModelConfig:
     max_tokens: int = 100000
     think: str = 'enable'
 
+@dataclass(frozen=True)
+class RetryConfig:
+    max_retry: int = 3
+    rate_retry: int = 5
+    retry_base: float = 1.0
+    rate_base: float = 2.0
+    rate_cap: float = 60.0
 
 @dataclass(frozen=True)
 class HConfig:
@@ -27,6 +34,12 @@ class HConfig:
     system_prompt: str = SystemPrompt
     work_space: Path = Path.cwd()
     main_model: MainModelConfig = MainModelConfig()
+    
+    # 重试设置
+    retry: RetryConfig = RetryConfig()
+
+    stream: bool = True
+
         
 
 CONFIG = HConfig()
@@ -37,3 +50,4 @@ if not CONFIG.api_key:
 print(f"✅ 配置加载成功")
 print(f"   模型: {CONFIG.main_model.model}")
 print(f"   工作目录: {CONFIG.work_space}")
+print(f"   流式输出: {CONFIG.stream}")
